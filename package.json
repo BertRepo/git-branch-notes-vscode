@@ -1,0 +1,82 @@
+{
+  "name": "git-branch-notes-vscode",
+  "displayName": "Git Branch Notes",
+  "description": "Manage Git branch notes in VSCode",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "SCM Providers"
+  ],
+  "activationEvents": [
+    "onCommand:gitBranchNotes.showNotes",
+    "onView:gitBranchNotes",
+    "workspaceContains:.git"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitBranchNotes.showNotes",
+        "title": "Show Git Branch Notes",
+        "category": "Git Branch Notes"
+      },
+      {
+        "command": "gitBranchNotes.setNote",
+        "title": "Set Branch Note",
+        "category": "Git Branch Notes"
+      },
+      {
+        "command": "gitBranchNotes.syncNotes",
+        "title": "Sync Branch Notes",
+        "category": "Git Branch Notes"
+      }
+    ],
+    "views": {
+      "git": [
+        {
+          "id": "gitBranchNotes",
+          "name": "Branch Notes",
+          "when": "gitOpenRepository"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "gitBranchNotes",
+        "contents": "No branch notes found. [Set a note](command:gitBranchNotes.setNote)"
+      }
+    ],
+    "configuration": {
+      "title": "Git Branch Notes",
+      "properties": {
+        "gitBranchNotes.remote": {
+          "type": "string",
+          "default": "origin",
+          "description": "Default remote name for syncing notes"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run esbuild-base -- --minify",
+    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
+    "esbuild": "npm run esbuild-base -- --sourcemap",
+    "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch",
+    "test-compile": "tsc -p ./",
+    "watch": "npm run esbuild-watch"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.60.0",
+    "@typescript-eslint/eslint-plugin": "^5.1.0",
+    "@typescript-eslint/parser": "^5.1.0",
+    "esbuild": "^0.25.9",
+    "eslint": "^8.0.1",
+    "typescript": "^4.4.4"
+  },
+  "dependencies": {
+    "git-branch-notes": "^1.2.0"
+  }
+}
